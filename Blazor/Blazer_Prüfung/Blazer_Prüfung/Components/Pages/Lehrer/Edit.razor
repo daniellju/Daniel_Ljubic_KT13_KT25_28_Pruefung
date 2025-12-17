@@ -1,0 +1,49 @@
+@page "/lehrer/edit/{Id:int}"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+@inject NavigationManager Nav
+
+<PageTitle>Lehrer bearbeiten</PageTitle>
+
+@if (model == null)
+{
+    <p><em>Lade...</em></p>
+}
+else
+{
+    <EditForm Model="model" OnValidSubmit="HandleValidSubmit">
+        <div class="mb-3">
+            <label class="form-label">Vorname</label>
+            <InputText class="form-control" @bind-Value="model.Vorname" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nachname</label>
+            <InputText class="form-control" @bind-Value="model.Nachname" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">Speichern</button>
+        <a class="btn btn-secondary ms-2" href="/lehrer">Abbrechen</a>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Lehrer? model;
+
+    protected override void OnInitialized()
+    {
+        model = Db.Lehrers.Find(Id);
+    }
+
+    private void HandleValidSubmit()
+    {
+        if (model == null) return;
+        Db.Lehrers.Update(model);
+        Db.SaveChanges();
+        Nav.NavigateTo("/lehrer");
+    }
+}

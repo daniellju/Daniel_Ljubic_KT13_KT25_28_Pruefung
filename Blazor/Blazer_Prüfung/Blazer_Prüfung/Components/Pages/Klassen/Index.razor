@@ -1,0 +1,53 @@
+@page "/klassen"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+
+<PageTitle>Klassen</PageTitle>
+
+<h3>Klassen</h3>
+
+<a class="btn btn-primary mb-3" href="/klassen/create">Neue Klasse</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Bezeichnung</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in klassen)
+        {
+            <tr>
+                <td>@k.Bezeichnung</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary me-1" href="/klassen/edit/@k.KlasseId">Bearbeiten</a>
+                    <button class="btn btn-sm btn-danger" @onclick="() => Delete(k.KlasseId)">Löschen</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Klasse> klassen = new();
+
+    protected override void OnInitialized()
+    {
+        klassen = Db.Klasses.ToList();
+    }
+
+    private void Delete(int id)
+    {
+        var k = Db.Klasses.Find(id);
+        if (k != null)
+        {
+            Db.Klasses.Remove(k);
+            Db.SaveChanges();
+            klassen = Db.Klasses.ToList();
+            StateHasChanged();
+        }
+    }
+}

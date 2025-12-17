@@ -1,0 +1,55 @@
+@page "/lehrer"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+
+<PageTitle>Lehrer</PageTitle>
+
+<h3>Lehrer</h3>
+
+<a class="btn btn-primary mb-3" href="/lehrer/create">Neuer Lehrer</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Vorname</th>
+            <th>Nachname</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in lehrer)
+        {
+            <tr>
+                <td>@l.Vorname</td>
+                <td>@l.Nachname</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary me-1" href="/lehrer/edit/@l.LehrerId">Bearbeiten</a>
+                    <button class="btn btn-sm btn-danger" @onclick="() => Delete(l.LehrerId)">Löschen</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Lehrer> lehrer = new();
+
+    protected override void OnInitialized()
+    {
+        lehrer = Db.Lehrers.ToList();
+    }
+
+    private void Delete(int id)
+    {
+        var l = Db.Lehrers.Find(id);
+        if (l != null)
+        {
+            Db.Lehrers.Remove(l);
+            Db.SaveChanges();
+            lehrer = Db.Lehrers.ToList();
+            StateHasChanged();
+        }
+    }
+}

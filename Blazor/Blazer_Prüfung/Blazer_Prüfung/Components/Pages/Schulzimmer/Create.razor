@@ -1,0 +1,31 @@
+@page "/schulzimmer/create"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+@inject NavigationManager Nav
+
+<PageTitle>Neues Schulzimmer</PageTitle>
+
+<h3>Neues Schulzimmer</h3>
+
+<EditForm Model="model" OnValidSubmit="HandleValidSubmit">
+    <div class="mb-3">
+        <label class="form-label">Bezeichnung</label>
+        <InputText class="form-control" @bind-Value="model.Bezeichnung" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Speichern</button>
+    <a class="btn btn-secondary ms-2" href="/schulzimmer">Abbrechen</a>
+</EditForm>
+
+@code {
+    private Schulzimmer model = new();
+
+    private void HandleValidSubmit()
+    {
+        Db.Schulzimmers.Add(model);
+        Db.SaveChanges();
+        Nav.NavigateTo("/schulzimmer");
+    }
+}

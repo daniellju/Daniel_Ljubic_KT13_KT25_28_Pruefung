@@ -1,0 +1,100 @@
+@page "/stundenplan/edit/{Id:int}"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+@inject NavigationManager Nav
+
+<PageTitle>Bearbeite Eintrag</PageTitle>
+
+<h3>Eintrag bearbeiten</h3>
+
+@if (model == null)
+{
+    <p><em>Lade...</em></p>
+}
+else
+{
+    <EditForm Model="model" OnValidSubmit="HandleValidSubmit">
+        <div class="mb-3">
+            <label class="form-label">Klasse</label>
+            <select class="form-select" @bind="model.KlasseId">
+                @foreach (var k in klassen)
+                {
+                    <option value="@k.KlasseId">@k.Bezeichnung</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Datum</label>
+            <input type="date" class="form-control" @bind="datumDate" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Uhrzeit</label>
+            <input type="time" class="form-control" @bind="uhrzeitTime" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Lehrer</label>
+            <select class="form-select" @bind="model.LehrerId">
+                @foreach (var l in lehrer)
+                {
+                    <option value="@l.LehrerId">@l.Vorname @l.Nachname</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Schulzimmer</label>
+            <select class="form-select" @bind="model.SchulzimmerId">
+                @foreach (var r in zimmer)
+                {
+                    <option value="@r.SchulzimmerId">@r.Bezeichnung</option>
+                }
+            </select>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Speichern</button>
+        <a class="btn btn-secondary ms-2" href="/stundenplan">Abbrechen</a>
+    </EditForm>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Stundenplaneintrag? model;
+    private List<Klasse> klassen = new();
+    private List<Lehrer> lehrer = new();
+    private List<Schulzimmer> zimmer = new();
+
+    private DateTime datumDate = DateTime.Today;
+    private DateTime uhrzeitTime = DateTime.Now;
+
+    protected override void OnInitialized()
+    {
+        klassen = Db.Klasses.ToList();
+        lehrer = Db.Lehrers.ToList();
+        zimmer = Db.Schulzimmers.ToList();
+
+        model = Db.Stundenplaneintrags.Find(Id);
+        if (model != null)
+        {
+            datumDate = model.Datum.ToDateTime(TimeOnly.MinValue);
+            uhrzeitTime = DateTime.Today.Add(model.Uhrzeit.ToTimeSpan());
+        }
+    }
+
+    private void HandleValidSubmit()
+    {
+        if (model == null) return;
+        model.Datum = DateOnly.FromDateTime(datumDate);
+        model.Uhrzeit = TimeOnly.FromDateTime(uhrzeitTime);
+
+        Db.Stundenplaneintrags.Update(model);
+        Db.SaveChanges();
+        Nav.NavigateTo("/stundenplan");
+    }
+}

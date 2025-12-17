@@ -1,0 +1,123 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.RootNamespace = Blazer_Prüfung
+build_property.RootNamespace = Blazer_Prüfung
+build_property.ProjectDir = C:\TEMP\Daniel_Ljubic_KT13_KT25_28_Pruefung\Blazor\Blazer_Prüfung\Blazer_Prüfung\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\TEMP\Daniel_Ljubic_KT13_KT25_28_Pruefung\Blazor\Blazer_Prüfung\Blazer_Prüfung
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/App.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Counter.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Error.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Klassen/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xLbGFzc2VuXENyZWF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Klassen/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xLbGFzc2VuXEVkaXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Klassen/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xLbGFzc2VuXEluZGV4LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Lehrer/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMZWhyZXJcQ3JlYXRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Lehrer/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMZWhyZXJcRWRpdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Lehrer/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMZWhyZXJcSW5kZXgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/NotFound.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Schulzimmer/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTY2h1bHppbW1lclxDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Schulzimmer/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTY2h1bHppbW1lclxFZGl0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Schulzimmer/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTY2h1bHppbW1lclxJbmRleC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Stundenplan/Create.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVuZGVucGxhblxDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Stundenplan/Edit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVuZGVucGxhblxFZGl0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Stundenplan/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTdHVuZGVucGxhblxJbmRleC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Pages/Weather.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-9s89mvitxj
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-u8l1bnd3pt
+
+[C:/TEMP/Daniel_Ljubic_KT13_KT25_28_Pruefung/Blazor/Blazer_Prüfung/Blazer_Prüfung/Components/Layout/ReconnectModal.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-6x5m6zzvz5

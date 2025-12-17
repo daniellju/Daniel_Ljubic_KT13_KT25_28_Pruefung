@@ -1,0 +1,53 @@
+@page "/schulzimmer"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+
+<PageTitle>Schulzimmer</PageTitle>
+
+<h3>Schulzimmer</h3>
+
+<a class="btn btn-primary mb-3" href="/schulzimmer/create">Neues Schulzimmer</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Bezeichnung</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in zimmer)
+        {
+            <tr>
+                <td>@s.Bezeichnung</td>
+                <td>
+                    <a class="btn btn-sm btn-secondary me-1" href="/schulzimmer/edit/@s.SchulzimmerId">Bearbeiten</a>
+                    <button class="btn btn-sm btn-danger" @onclick="() => Delete(s.SchulzimmerId)">Löschen</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Schulzimmer> zimmer = new();
+
+    protected override void OnInitialized()
+    {
+        zimmer = Db.Schulzimmers.ToList();
+    }
+
+    private void Delete(int id)
+    {
+        var s = Db.Schulzimmers.Find(id);
+        if (s != null)
+        {
+            Db.Schulzimmers.Remove(s);
+            Db.SaveChanges();
+            zimmer = Db.Schulzimmers.ToList();
+            StateHasChanged();
+        }
+    }
+}

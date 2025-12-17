@@ -1,0 +1,77 @@
+﻿@page "/stundenplan"
+@rendermode InteractiveServer
+
+@using Blazer_Prüfung.Models
+@inject MyDbContext Db
+
+<PageTitle>Stundenplan</PageTitle>
+
+<h3>Stundenplan - Einträge</h3>
+
+<a class="btn btn-primary mb-3" href="/stundenplan/create">Neuen Eintrag erstellen</a>
+
+@if (eintraege == null)
+{
+    <p><em>Lade...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Klasse</th>
+                <th>Datum</th>
+                <th>Uhrzeit</th>
+                <th>Lehrer</th>
+                <th>Schulzimmer</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in eintraege)
+            {
+                <tr>
+                    <td>@e.Klasse?.Bezeichnung</td>
+                    <td>@e.Datum.ToString("yyyy-MM-dd")</td>
+                    <td>@e.Uhrzeit.ToString("HH:mm")</td>
+                    <td>@e.Lehrer?.Vorname @e.Lehrer?.Nachname</td>
+                    <td>@e.Schulzimmer?.Bezeichnung</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary me-1" href="/stundenplan/edit/@e.StundenplaneintragId">Bearbeiten</a>
+                        <button class="btn btn-sm btn-danger" @onclick="() => Delete(e.StundenplaneintragId)">Löschen</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Stundenplaneintrag>? eintraege;
+
+    protected override void OnInitialized()
+    {
+        // eager load related entities
+        eintraege = Db.Stundenplaneintrags
+            .Include(s => s.Klasse)
+            .Include(s => s.Lehrer)
+            .Include(s => s.Schulzimmer)
+            .ToList();
+    }
+
+    private void Delete(int id)
+    {
+        var item = Db.Stundenplaneintrags.Find(id);
+        if (item != null)
+        {
+            Db.Stundenplaneintrags.Remove(item);
+            Db.SaveChanges();
+            eintraege = Db.Stundenplaneintrags
+                .Include(s => s.Klasse)
+                .Include(s => s.Lehrer)
+                .Include(s => s.Schulzimmer)
+                .ToList();
+            StateHasChanged();
+        }
+    }
+}
